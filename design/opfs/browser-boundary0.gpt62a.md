@@ -23,6 +23,8 @@ verification:
 
 # Who can open an OPFS-backed path?
 
+This is the initial exploration at `85361a82`. For the implemented API see [Browser OPFS](../../docs/1.guide/3.drivers/3.opfs.md); the [follow-up design](metadata-and-bridges1.gpt62a.md) covers persistent links/ownership and serving the browser's data to other programs.
+
 A **driver** decides where bytes come from. A **mount** lets another program ask for those bytes by opening an ordinary OS path. These are independent: a memory driver can be kernel-visible without storing a single file on disk, and a browser can persist a file without giving the host a path to it.
 
 | Caller                                                         | Where the request goes                                                                                                                   |
