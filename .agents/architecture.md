@@ -41,14 +41,18 @@ Deviations are noted per area below.
 
 ### Drivers (`src/drivers/`)
 
-| File               | What                                                                                                                                                                                                          |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `memory.ts`        | the reference driver, and the **only `mountx.mknod` implementation** in the repo — which is what makes FIFOs/sockets/devices reachable through all four sessions. Holds no bytes for one, so `open` → `ENXIO` |
-| `node-fs.ts`       | `node:fs` passthrough; resolves every path component itself so nothing escapes its root. The differential-test oracle                                                                                         |
-| `unstorage.ts`     | `mountx/drivers/unstorage` — `/a/b` is the key `a:b`, directories are prefixes, random access buffered per path. `unstorage` is a **types-only optional peer**                                                |
-| `opfs.ts`          | `createOpfs()` wraps `createOpfsDriver()` in loopback. Ordinary native OPFS entries, stream-close per mutation, Web Locks across cooperating tabs; no Node imports or transport                               |
-| `handle-common.ts` | portable string flags, range validation and geometric resize. Used by the OPFS and Node drivers                                                                                                               |
-| `handle.ts`        | Node-side entry to the handle helpers: numeric open flags use host `node:fs` constants                                                                                                                        |
+| File                    | What                                                                                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `memory.ts`             | the reference driver, and the **only `mountx.mknod` implementation** in the repo — which is what makes FIFOs/sockets/devices reachable through all four sessions. Holds no bytes for one, so `open` → `ENXIO` |
+| `node-fs.ts`            | `node:fs` passthrough; resolves every path component itself so nothing escapes its root. The differential-test oracle                                                                                         |
+| `unstorage.ts`          | `mountx/drivers/unstorage` — `/a/b` is the key `a:b`, directories are prefixes, random access buffered per path. `unstorage` is a **types-only optional peer**                                                |
+| `opfs.ts`               | `createOpfs()` wraps `createOpfsDriver()` in loopback. Ordinary native OPFS entries, stream-close per mutation, Web Locks across cooperating tabs; no Node imports or transport                               |
+| `opfs-common.ts`        | shared OPFS namespace, open-name pins and operation gate, DOM → errno, cloneable stats and dirents                                                                                                            |
+| `opfs-access.ts`        | `mountx/drivers/opfs-access` — loopback proxy, bounded transfers, reply watchdog, owned worker lifetime                                                                                                       |
+| `opfs-access-worker.ts` | packaged dedicated module worker; FIFO, logical opens and per-file exclusive native leases                                                                                                                    |
+| `opfs-access-wire.ts`   | private structured-clone requests/replies and errors, shared only by the client and worker                                                                                                                    |
+| `handle-common.ts`      | portable string flags, range validation and geometric resize. Used by the OPFS and Node drivers                                                                                                               |
+| `handle.ts`             | Node-side entry to the handle helpers: numeric open flags use host `node:fs` constants                                                                                                                        |
 
 ## FUSE (`src/fuse/`, exported as `mountx/fuse`)
 

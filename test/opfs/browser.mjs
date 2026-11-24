@@ -4,10 +4,11 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { resolve, sep } from "node:path";
 import { chromium } from "playwright-core";
+import { testAccess } from "./access.mjs";
 
 const dist = resolve("dist");
 const pageHtml = `<!doctype html><meta charset="utf-8">
-<script type="importmap">{"imports":{"mountx":"/dist/index.mjs","mountx/drivers/opfs":"/dist/drivers/opfs.mjs"}}</script>`;
+<script type="importmap">{"imports":{"mountx":"/dist/index.mjs","mountx/drivers/opfs":"/dist/drivers/opfs.mjs","mountx/drivers/opfs-access":"/dist/drivers/opfs-access.mjs"}}</script>`;
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
@@ -15,12 +16,22 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(pageHtml);
       return;
     }
-    // Only built modules are reachable; reject path traversal and all other files.
-    if (!url.pathname.startsWith("/dist/") || !url.pathname.endsWith(".mjs")) {
+    if (url.pathname === "/fault-worker.mjs") {
+      const fixture = await readFile(new URL("./fault-worker.mjs", import.meta.url));
+      res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" }).end(fixture);
+      return;
+    }
+    // Except for the explicit fixture above, only built modules are reachable.
+    // The alias proves the worker can be relocated as one standalone asset.
+    const asset =
+      url.pathname === "/assets/access-worker.mjs"
+        ? "/dist/drivers/opfs-access-worker.mjs"
+        : url.pathname;
+    if (!asset.startsWith("/dist/") || !asset.endsWith(".mjs")) {
       res.writeHead(404).end();
       return;
     }
-    const file = resolve(dist, decodeURIComponent(url.pathname.slice(6)));
+    const file = resolve(dist, decodeURIComponent(asset.slice(6)));
     if (!file.startsWith(dist + sep)) {
       res.writeHead(404).end();
       return;
@@ -269,7 +280,8 @@ try {
       return new TextDecoder().decode(await fs.readFile("/persist"));
     });
     if (persisted !== "survives reload") throw new Error(`reload persistence: ${persisted}`);
-    console.log("OPFS browser integration passed");
+    console.log("OPFS stream browser integration passed");
+    await testAccess(pages[0]);
   } finally {
     clearTimeout(timeout);
   }
