@@ -1,6 +1,6 @@
 /** Private structured-clone protocol between the matching OPFS client and worker. */
 import { ERRNO_CODES, type ErrnoCode, fsError, isFsError } from "../errors.ts";
-import type { EntryName, EntryStat } from "./opfs-common.ts";
+import type { EntryName, EntryStat } from "./browser-fs-common.ts";
 
 export const BYTE_LIMIT = 1024 * 1024;
 

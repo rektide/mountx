@@ -64,6 +64,10 @@
       "types": "./dist/drivers/opfs-access.d.mts",
       "default": "./dist/drivers/opfs-access.mjs"
     },
+    "./drivers/directory-handle": {
+      "types": "./dist/drivers/directory-handle.d.mts",
+      "default": "./dist/drivers/directory-handle.mjs"
+    },
     "./drivers/unstorage": {
       "types": "./dist/drivers/unstorage.d.mts",
       "default": "./dist/drivers/unstorage.mjs"

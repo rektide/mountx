@@ -17,6 +17,7 @@ export default defineBuildConfig({
         "./src/drivers/node-fs.ts",
         "./src/drivers/opfs.ts",
         "./src/drivers/opfs-access.ts",
+        "./src/drivers/directory-handle.ts",
         "./src/drivers/unstorage.ts",
       ],
     },

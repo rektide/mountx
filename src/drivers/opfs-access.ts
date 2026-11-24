@@ -15,7 +15,7 @@ import {
   type Result,
   unpackError,
 } from "./opfs-access-wire.ts";
-import { direntFrom, opfsCapabilities, statsFrom } from "./opfs-common.ts";
+import { browserCapabilities, direntFrom, statsFrom } from "./browser-fs-common.ts";
 
 const WINDOW = 16;
 const REPLY_TIMEOUT_MS = 30_000;
@@ -260,7 +260,7 @@ export async function createOpfsAccess(
   }
 
   const driver: FsDriver = {
-    capabilities: { ...opfsCapabilities },
+    capabilities: { ...browserCapabilities },
     stat: async (path) => statsFrom(await pathCall("stat", { path })),
     lstat: async (path) => statsFrom(await pathCall("lstat", { path })),
     readdir: async (path) => (await pathCall("scandir", { path })).map(direntFrom),

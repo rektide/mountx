@@ -5,6 +5,13 @@
  * next request overtake it, and append must choose EOF and flush in one turn.
  */
 import { fsError } from "../errors.ts";
+import {
+  browserCall,
+  checkLength,
+  type Entry,
+  entryStat,
+  type Unpin,
+} from "./browser-fs-common.ts";
 import type { OpenFlags } from "./handle-common.ts";
 import {
   BYTE_LIMIT,
@@ -14,14 +21,7 @@ import {
   type Result,
   type Op,
 } from "./opfs-access-wire.ts";
-import {
-  browserCall,
-  checkLength,
-  type Entry,
-  entryStat,
-  opfsNamespace,
-  type Unpin,
-} from "./opfs-common.ts";
+import { opfsNamespace } from "./opfs-common.ts";
 
 // The main project's DOM lib does not include dedicated-worker-only members.
 interface SyncAccessHandle {
