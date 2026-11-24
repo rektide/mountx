@@ -74,6 +74,8 @@ through its Tier-1 JS client, and FUSE contributes a real-mount column.
 
 ## Per area
 
+- `test/opfs/browser.mjs` — `pnpm test:opfs` builds the ESM entry and uses Playwright on loopback HTTP. Two tabs with overlapping roots exercise exclusive create, open-name pins and appends; native OPFS reads and a reload check the publication and persistence boundaries. No mount. See the [browser guide](../docs/1.guide/3.drivers/3.opfs.md#running-locally).
+
 - `test/9p/` — Tier 0 (`wire`, `protocol` + `golden`, `fuzz`, `fids`, `session`,
   `session-fuzz`, `server` — a real TCP and unix-socket server, `mount-options` —
   `p9MountOptions()`/`socketPathRefusal()`/`tcpSourceRefusal()`, checked with no

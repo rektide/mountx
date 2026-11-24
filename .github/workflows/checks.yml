@@ -21,6 +21,9 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm vitest --coverage
       - run: pnpm run lint
+      # Test the packaged OPFS entry in a real secure context. No mount or sudo needed by the test.
+      - if: runner.os == 'Linux'
+        run: pnpm exec playwright-core install --with-deps --only-shell chromium && pnpm test:opfs
       # - uses: codecov/codecov-action@v5
       #   with: { token: "${{ secrets.CODECOV_TOKEN }}" }
 

@@ -22,7 +22,7 @@ import { createLoopback } from "mountx";
 import { createMemoryDriver } from "mountx/drivers/memory";
 
 // A driver is any object with stat(), readdir(), open(), [mkdir()] and [rename()] methods.
-// Mountx has built-in memory, fs and unstorage drivers
+// This driver stores its bytes in memory.
 const driver = createMemoryDriver();
 
 // Work with FS in-process without mounting
@@ -67,7 +67,7 @@ npx mountx
 **[mountx.vercel.app](https://mountx.vercel.app)**
 
 - [Quick Start](https://mountx.vercel.app/guide/quick-start) — install it and have a folder in about a minute.
-- [Drivers](https://mountx.vercel.app/guide/drivers) — the three built-in ones, and the interface for writing your own.
+- [Drivers](https://mountx.vercel.app/guide/drivers) — built-in drivers, including [browser-local OPFS](https://mountx.vercel.app/guide/drivers/opfs), and the interface for writing your own.
 - [Mounting](https://mountx.vercel.app/guide/mounting) — `mount()`, the mount object, lifecycle and unmount.
 - [Tuning](https://mountx.vercel.app/guide/tuning) — caching, concurrency, and the measured numbers.
 - [Troubleshooting](https://mountx.vercel.app/guide/troubleshooting) — the things that will bite you, and how to recover.

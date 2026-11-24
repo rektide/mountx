@@ -56,6 +56,10 @@
       "types": "./dist/drivers/node-fs.d.mts",
       "default": "./dist/drivers/node-fs.mjs"
     },
+    "./drivers/opfs": {
+      "types": "./dist/drivers/opfs.d.mts",
+      "default": "./dist/drivers/opfs.mjs"
+    },
     "./drivers/unstorage": {
       "types": "./dist/drivers/unstorage.d.mts",
       "default": "./dist/drivers/unstorage.mjs"
@@ -77,6 +81,7 @@
     "record:fixtures": "sudo env UV_THREADPOOL_SIZE=32 \"$(command -v node)\" test/fuse/record-fixtures.ts",
     "release": "pnpm test && pnpm build && changelogen --release && npm publish && git push --follow-tags",
     "test": "pnpm lint && pnpm typecheck && vitest run --coverage",
+    "test:opfs": "pnpm build && node test/opfs/browser.mjs",
     "test:conformance:mount": "sh test/root.sh test/fuse/conformance-mount.test.ts",
     "test:differential": "sh test/root.sh test/fuse/differential.test.ts",
     "test:mount": "sh test/root.sh test/fuse/mount.test.ts",
@@ -96,6 +101,7 @@
     "obuild": "latest",
     "oxfmt": "latest",
     "oxlint": "latest",
+    "playwright-core": "^1.65.1",
     "typescript": "latest",
     "unstorage": "2.0.0-alpha.7",
     "vitest": "latest"
